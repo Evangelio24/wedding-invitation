@@ -3,100 +3,83 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Luxury Wedding Invitation</title>
+<title>Abby & Tokz | Wedding Invitation</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lora:wght@400;500&family=Great+Vibes&display=swap" rel="stylesheet">
 
 <style>
 :root{
-  --emerald: #124d3d;
-  --emerald-light: #256b54;
-  --emerald-muted: #3e7a60;
+  --emerald: #123d33; /* Deeper Rustic Emerald */
+  --emerald-light: #1d4d42;
   --antique-gold: #b08b4f;
-  --paper: #f6f1e6;
+  --paper: #fdfaf3; /* Creamy Parchment */
   --white: #ffffff;
-  --text: #2b2b2b;
+  --text: #2c3e50;
 }
 
 *{box-sizing:border-box;margin:0;padding:0}
 
 body{
-  font-family:'Montserrat',sans-serif;
-  background:var(--paper);
-  color:var(--text);
-  overflow:hidden;
+  font-family: 'Lora', serif;
+  background: #1a1a1a;
+  color: var(--text);
+  overflow: hidden;
 }
 
-h1,h2,h3{font-family:'Playfair Display',serif}
+h1, h2, h3 { font-family: 'Playfair Display', serif; font-weight: 400; }
 
 /* ================= ENVELOPE ================= */
 .cover{
   position:fixed;inset:0;z-index:9999;
   display:flex;align-items:center;justify-content:center;
-  background:linear-gradient(var(--paper), #efe6d9);
-  transition:.8s;
+  background: #e8e2d6; /* Rustic stone background */
+  transition: 1s cubic-bezier(0.4, 0, 0.2, 1);
 }
-.cover.hide{opacity:0;visibility:hidden; pointer-events: none;}
+.cover.hide{opacity:0;visibility:hidden; pointer-events: none; transform: scale(1.1);}
 
 .envelope{
-  width:300px;height:200px;position:relative;cursor:pointer;
-  animation:float 3s ease-in-out infinite;
+  width:320px;height:220px;position:relative;cursor:pointer;
+  animation:float 4s ease-in-out infinite;
 }
-.envelope-body{position:absolute;inset:0;background:var(--emerald);border-radius:14px}
+.envelope-body{
+    position:absolute;inset:0;
+    background: var(--emerald);
+    border-radius:4px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+}
 .envelope-front{
-  position:absolute;top:0;left:0;right:0;height:55%;
-  background:var(--emerald-light);
-  clip-path:polygon(0 0,100% 0,50% 100%)
+  position:absolute;top:0;left:0;right:0;height:60%;
+  background: var(--emerald-light);
+  clip-path:polygon(0 0,100% 0,50% 100%);
+  z-index: 2;
+  border-bottom: 1px solid rgba(0,0,0,0.1);
 }
 .stamp{
-  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
-  width:60px;height:60px;border-radius:50%;
-  background:radial-gradient(circle,var(--antique-gold),#96733a);
+  position:absolute;top:55%;left:50%;transform:translate(-50%, -50%);
+  width:65px;height:65px;border-radius:50%;
+  background: radial-gradient(circle, #d4af37, #b08b4f);
   display:flex;align-items:center;justify-content:center;
-  color:#fff;font-size:1.4rem; z-index: 10;
-  box-shadow:0 8px 20px rgba(15,25,15,.25)
+  color:#fff;font-size:1.8rem; z-index: 10;
+  box-shadow:0 4px 10px rgba(0,0,0,0.3);
+  font-family: 'Great Vibes', cursive;
+  border: 2px solid rgba(0,0,0,0.1);
 }
 .envelope-names{
-  position:absolute;
-  left:50%;
-  bottom:18%;
-  transform:translateX(-50%);
-  color:var(--antique-gold);
-  font-family:'Playfair Display',serif;
-  font-weight:600;
-  letter-spacing:1px;
-  font-size:1.05rem;
-  z-index:9;
-  text-transform:uppercase;
-  -webkit-font-smoothing:antialiased;
-  text-shadow:0 1px 0 rgba(255,255,255,0.03);
-  pointer-events: none;
+  position:absolute; left:50%; bottom:15%; transform:translateX(-50%);
+  color: var(--antique-gold); font-family:'Playfair Display', serif;
+  letter-spacing:3px; font-size:0.9rem; z-index:9; text-transform:uppercase;
 }
 .envelope-invite{
-  position:absolute;
-  left:50%;
-  top: calc(50% - 44px);
-  transform:translateX(-50%);
-  color:rgba(250,246,240,0.95);
-  font-family:'Playfair Display',serif;
-  font-style:italic;
-  font-weight:500;
-  font-size:0.72rem;
-  letter-spacing:0.6px;
-  z-index:12;
-  pointer-events: none;
-  text-shadow:0 1px 0 rgba(0,0,0,0.06);
-  opacity:0.95;
-  -webkit-font-smoothing:antialiased;
-  text-align:center;
-  width:160px;
+  position:absolute; left:50%; top: 25%; transform:translateX(-50%);
+  color: rgba(255,255,255,0.7); font-family:'Playfair Display', serif;
+  font-style:italic; font-size:0.75rem; letter-spacing:1px; z-index:1;
 }
-@keyframes float{50%{transform:translateY(-12px)}}
+@keyframes float{50%{transform:translateY(-15px)}}
 
 /* ================= VIDEO BACKGROUND ================= */
 .video-bg{ position:fixed; inset:0; z-index:-2; overflow:hidden; }
-.video-bg video{ width:100%; height:100%; object-fit:cover; }
-.video-overlay{ position:fixed; inset:0; background:rgba(16,28,20,0.32); z-index:-1; }
+.video-bg video{ width:100%; height:100%; object-fit:cover; filter: grayscale(20%); }
+.video-overlay{ position:fixed; inset:0; background:rgba(18, 61, 51, 0.4); z-index:-1; }
 
 /* ================= PAGE SYSTEM ================= */
 main{display:none;}
@@ -110,54 +93,58 @@ main.show{display:block}
     padding: 20px;
 }
 
-/* Hidden by default, shown when active */
 .section-content {
     display: none;
-    background: linear-gradient(#fffdfb, #fcfbf8);
-    border-radius: 26px;
+    background: var(--paper);
+    background-image: url('https://www.transparenttextures.com/patterns/linen.png'); /* Subtle linen texture */
+    border-radius: 4px; /* Sharper corners for a rustic look */
     width: 100%;
     max-width: 420px;
-    padding: 40px 30px;
+    padding: 50px 35px;
     text-align: center;
-    box-shadow: 0 18px 40px rgba(15,25,15,0.12);
-    border: 1px solid rgba(20,35,25,0.06);
-    animation: fadeIn 0.5s ease;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.4);
+    border: 15px solid transparent;
+    border-image: source url('https://i.imgur.com/8S9X9vD.png'); /* If you have a gold border image */
+    outline: 1px solid var(--antique-gold);
+    outline-offset: -10px;
+    animation: slideUp 0.8s ease;
 }
 
 .section-content.active { display: block; }
 
-@keyframes fadeIn {
-    from { opacity: 0; transform: translateY(20px); }
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(40px); }
     to { opacity: 1; transform: translateY(0); }
 }
 
-.divider{ color:var(--antique-gold); margin:18px 0; font-size:1.4rem }
+.divider{ color:var(--antique-gold); margin:15px 0; font-family: 'Great Vibes', cursive; font-size:2rem }
 
-/* Navigation Buttons */
-nav { display:flex; flex-direction:column; gap:12px; margin-top:25px; }
+/* Rustic Buttons */
+nav { display:flex; flex-direction:column; gap:12px; margin-top:30px; }
 .nav-btn {
   text-decoration:none; color:var(--white); background:var(--emerald);
-  padding:14px; border-radius:14px; letter-spacing:2px;
-  font-size:.8rem; border: none; cursor: pointer; transition: 0.3s;
+  padding:15px; border-radius:0px; letter-spacing:3px;
+  font-size:.75rem; border: none; cursor: pointer; transition: 0.4s;
+  text-transform: uppercase;
+  border: 1px solid var(--antique-gold);
 }
-.nav-btn:hover { background: var(--emerald-light); }
+.nav-btn:hover { background: var(--emerald-light); letter-spacing: 4px; }
 
-/* Back Sign */
 .back-sign {
     display: inline-block;
-    margin-top: 20px;
-    color: var(--gold);
+    margin-top: 25px;
+    color: var(--antique-gold);
     text-decoration: none;
-    font-size: 0.8rem;
+    font-size: 0.75rem;
     font-weight: 600;
-    letter-spacing: 1px;
+    letter-spacing: 2px;
     cursor: pointer;
+    text-transform: uppercase;
 }
-.back-sign:hover { text-decoration: underline; }
 
-iframe { width:100%; height:350px; border:none; border-radius:14px; margin-top: 10px; }
+iframe { width:100%; height:380px; border:1px solid #ddd; border-radius:4px; margin-top: 15px; }
 
-footer{ position: fixed; bottom: 10px; width: 100%; text-align:center; font-size:.7rem; color:rgba(43,43,43,0.6); }
+footer{ position: fixed; bottom: 15px; width: 100%; text-align:center; font-size:.65rem; color:rgba(255,255,255,0.7); letter-spacing: 2px; }
 
 </style>
 </head>
@@ -168,7 +155,7 @@ footer{ position: fixed; bottom: 10px; width: 100%; text-align:center; font-size
   <div class="envelope" onclick="openInvitation()">
     <div class="envelope-body"></div>
     <div class="envelope-front"></div>
-    <div class="stamp">❤</div>
+    <div class="stamp">A&T</div>
     <div class="envelope-invite">We invite you</div>
     <div class="envelope-names">ABBY &amp; TOKZ</div>
   </div>
@@ -185,76 +172,74 @@ footer{ position: fixed; bottom: 10px; width: 100%; text-align:center; font-size
     <div class="page-container">
         
         <section id="index-page" class="section-content active">
-            <h2>Save the Date</h2>
-            <div class="divider">❀</div>
-            <p><strong>Tuesday</strong></p>
-            <h1 style="font-size: 4rem;">19</h1>
-            <p>December 2026</p>
-            <p style="font-style: italic; margin-top: 10px;">Talan-awon ni Maria Church, Murcia Neg. Occ.</p>
-                        <p style="font-style: italic; margin-top: 10px;">2pm Onwards</p>
+            <p style="text-transform: uppercase; letter-spacing: 4px; font-size: 0.7rem; color: var(--antique-gold);">Save the Date</p>
+            <div class="divider">Wedding</div>
+            <p style="font-family: 'Playfair Display'; font-style: italic;">Tuesday</p>
+            <h1 style="font-size: 4.5rem; color: var(--emerald); line-height: 1;">19</h1>
+            <p style="letter-spacing: 2px; text-transform: uppercase;">December 2026</p>
+            
+            <div style="margin-top: 20px; font-size: 0.9rem; line-height: 1.6;">
+                <p><strong>Talan-awon ni Maria Church</strong></p>
+                <p>Murcia, Neg. Occ.</p>
+                <p style="font-style: italic; color: var(--antique-gold);">2pm Onwards</p>
+            </div>
 
             <nav>
-                <button class="nav-btn" onclick="showPage('details-page')">VIEW DETAILS</button>
+                <button class="nav-btn" onclick="showPage('details-page')">THE DETAILS</button>
                 <button class="nav-btn" onclick="showPage('rsvp-page')">RSVP</button>
-                <button class="nav-btn" onclick="showPage('faqs-page')">FAQS</button>
+                <button class="nav-btn" onclick="showPage('faqs-page')">QUESTIONS</button>
             </nav>
         </section>
 
         <section id="details-page" class="section-content">
-            <h2>Wedding Details</h2>
+            <h2 style="color: var(--emerald);">Wedding Details</h2>
             <div class="divider">❀</div>
-            <div style="text-align: left; line-height: 2;">
-                <p><strong>Ceremony:</strong> 2:00 PM</p>
-                <p><strong>Reception:</strong> 6:00 PM</p>
-                <p><strong>Dress Code:</strong> Formal / Black Tie</p>
-                <p><strong>Location:</strong> Talan-awon ni Maria Church</p>
+            <div style="text-align: center; line-height: 2.2; font-size: 0.95rem;">
+                <p><strong style="color: var(--antique-gold);">CEREMONY</strong><br>2:00 PM</p>
+                <p><strong style="color: var(--antique-gold);">RECEPTION</strong><br>6:00 PM</p>
+                <p><strong style="color: var(--antique-gold);">DRESS CODE</strong><br>Formal / Black Tie</p>
+                <p><strong style="color: var(--antique-gold);">LOCATION</strong><br>Talan-awon ni Maria Church</p>
             </div>
-            <a class="back-sign" onclick="showPage('index-page')">← GO BACK</a>
+            <a class="back-sign" onclick="showPage('index-page')">← Back to Menu</a>
         </section>
 
         <section id="rsvp-page" class="section-content">
-            <h2>RSVP</h2>
+            <h2 style="color: var(--emerald);">RSVP</h2>
             <div class="divider">❀</div>
-            <p style="font-size: 0.8rem; margin-bottom: 10px;">Please fill out the form below:</p>
+            <p style="font-size: 0.85rem; font-style: italic;">Kindly respond by November 19, 2026</p>
             <iframe src="https://docs.google.com/forms/d/e/1FAIpQLScf6N8hE1_O9nO8oR3N6Q8m_J1_z7_L7v_xX_xX_xX/viewform?embedded=true">Loading…</iframe>
-            <a class="back-sign" onclick="showPage('index-page')">← GO BACK</a>
+            <a class="back-sign" onclick="showPage('index-page')">← Back to Menu</a>
         </section>
 
         <section id="faqs-page" class="section-content">
-            <h2>FAQs</h2>
+            <h2 style="color: var(--emerald);">Information</h2>
             <div class="divider">❀</div>
-            <div style="text-align: left; font-size: 0.9rem;">
-                <p><strong>Can I bring a guest?</strong><br>Check your invitation for "+ Guest".</p>
+            <div style="text-align: left; font-size: 0.9rem; line-height: 1.6;">
+                <p><strong style="color: var(--antique-gold);">Can I bring a guest?</strong><br>Please check your invitation for "+ Guest". We have limited seating.</p>
                 <br>
-                <p><strong>Is there parking?</strong><br>Yes, free valet is available.</p>
+                <p><strong style="color: var(--antique-gold);">Is there parking?</strong><br>Yes, there is ample parking at the church and reception venue.</p>
                 <br>
-                <p><strong>Gifts?</strong><br>Your presence is our favorite gift.</p>
+                <p><strong style="color: var(--antique-gold);">Gifts?</strong><br>Your presence is the greatest gift, but should you wish to honor us with a gift, a contribution to our future home would be warmly appreciated.</p>
             </div>
-            <a class="back-sign" onclick="showPage('index-page')">← GO BACK</a>
+            <a class="back-sign" onclick="showPage('index-page')">← Back to Menu</a>
         </section>
 
     </div>
-    <footer>© 2026 John & Maria</footer>
+    <footer>© 2026 ABBY & TOKZ</footer>
 </main>
 
 <script>
-// Open Invitation
 function openInvitation() {
     document.getElementById('cover').classList.add('hide');
     document.getElementById('main').classList.add('show');
-    // Restart video just in case browser paused it
     document.getElementById('bgVideo').play();
 }
 
-// Navigation Function (Switching "Pages")
 function showPage(pageId) {
-    // Hide all sections
     const sections = document.querySelectorAll('.section-content');
     sections.forEach(section => {
         section.classList.remove('active');
     });
-
-    // Show the requested section
     document.getElementById(pageId).classList.add('active');
 }
 </script>
